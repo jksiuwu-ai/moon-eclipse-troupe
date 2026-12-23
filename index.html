@@ -9,6 +9,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>月蝕劇團 — 月蝕劇團</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23b06cff'/%3E%3C/svg%3E">
+    <!-- 預載：同 Unity loader 並行下載（hash 檔名，唔怕 cache 舊版） -->
+    <link rel="preload" href="Build/b23dd96997961653e2825455633aac82.loader.js" as="script">
+    <link rel="preload" href="Build/653726e5d7b1d1bd6a45517b99481ecc.framework.js.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/8c596e585f0da02ee32c425019c1fb4f.wasm.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/4a3e865ab901a4681acf77b7d09ed163.data.unityweb" as="fetch" crossorigin>
     <style>
       html, body { margin: 0; padding: 0; height: 100%; background: #08040f; overflow: hidden; }
       #unity-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
@@ -66,7 +71,7 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/aa67d32d26333d3cb963d2d4695122f7.data.unityweb",
+        dataUrl: buildUrl + "/4a3e865ab901a4681acf77b7d09ed163.data.unityweb",
         frameworkUrl: buildUrl + "/653726e5d7b1d1bd6a45517b99481ecc.framework.js.unityweb",
         codeUrl: buildUrl + "/8c596e585f0da02ee32c425019c1fb4f.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
@@ -98,6 +103,10 @@
 
       var script = document.createElement("script");
       script.src = buildUrl + "/b23dd96997961653e2825455633aac82.loader.js";
+      // Service Worker：Build/* hash 檔 cache-first、index network-first → 重開即時、更新只落新 hash 檔
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      }
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           barFill.style.width = (100 * progress) + "%";
