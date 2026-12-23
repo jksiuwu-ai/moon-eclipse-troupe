@@ -11,9 +11,9 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23b06cff'/%3E%3C/svg%3E">
     <!-- 預載：同 Unity loader 並行下載（hash 檔名，唔怕 cache 舊版） -->
     <link rel="preload" href="Build/b23dd96997961653e2825455633aac82.loader.js" as="script">
-    <link rel="preload" href="Build/4adf30f50b77b16585ea3f6d19b70adf.framework.js.unityweb" as="fetch" crossorigin>
-    <link rel="preload" href="Build/e69ce8a4cfe5513e26f7090bfce19a27.wasm.unityweb" as="fetch" crossorigin>
-    <link rel="preload" href="Build/4f518eb49c0915bd0c9a6311c1538441.data.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/e4ffd318503617491ab3bf76bd908ec3.framework.js.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/66370c57c98f976e767fca5b676c8ca8.wasm.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/8a1c9282933ee311a07603f5798afa3e.data.unityweb" as="fetch" crossorigin>
     <style>
       html, body { margin: 0; padding: 0; height: 100%; background: #08040f; overflow: hidden; }
       #unity-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
@@ -31,7 +31,8 @@
         color: #e6dcff; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
         align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 2;
       }
-      @media (orientation: portrait) { #rotate { display: flex; } }
+      /* 只有觸控手機直向先顯示「請將手機橫放」；桌面窄視窗照玩，唔好遮住遊戲 */
+      @media (orientation: portrait) and (hover: none) and (pointer: coarse) { #rotate { display: flex; } }
       #error {
         position: fixed; left: 0; right: 0; bottom: 0; display: none; z-index: 20;
         background: #3a0d1ecc; color: #ffd7d7; font: 12px/1.5 monospace; padding: 8px; white-space: pre-wrap;
@@ -71,9 +72,9 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/4f518eb49c0915bd0c9a6311c1538441.data.unityweb",
-        frameworkUrl: buildUrl + "/4adf30f50b77b16585ea3f6d19b70adf.framework.js.unityweb",
-        codeUrl: buildUrl + "/e69ce8a4cfe5513e26f7090bfce19a27.wasm.unityweb",
+        dataUrl: buildUrl + "/8a1c9282933ee311a07603f5798afa3e.data.unityweb",
+        frameworkUrl: buildUrl + "/e4ffd318503617491ab3bf76bd908ec3.framework.js.unityweb",
+        codeUrl: buildUrl + "/66370c57c98f976e767fca5b676c8ca8.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MoonEclipse",
         productName: "月蝕劇團",
