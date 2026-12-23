@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>月蝕劇團 — 月蝕劇團</title>
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; background: #08040f; overflow: hidden; }
+      #unity-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
+      #loading {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; color: #cfa9ff;
+        font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; background: #08040f; z-index: 5;
+      }
+      #loading h1 { font-size: 28px; letter-spacing: 8px; font-weight: 500; color: #e6dcff; margin-bottom: 24px; }
+      #bar { width: 60%; max-width: 420px; height: 4px; background: #2a1745; }
+      #bar-fill { width: 0%; height: 100%; background: #b06cff; transition: width 0.2s; }
+      #load-text { margin-top: 14px; font-size: 13px; color: #9a86c0; }
+      #rotate {
+        position: fixed; inset: 0; display: none; z-index: 10; background: #08040fee;
+        color: #e6dcff; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+        align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 2;
+      }
+      @media (orientation: portrait) { #rotate { display: flex; } }
+      #error {
+        position: fixed; left: 0; right: 0; bottom: 0; display: none; z-index: 20;
+        background: #3a0d1ecc; color: #ffd7d7; font: 12px/1.5 monospace; padding: 8px; white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" width="1920" height="1080" tabindex="1"></canvas>
+    <div id="loading">
+      <h1>月蝕劇團</h1>
+      <div id="bar"><div id="bar-fill"></div></div>
+      <div id="load-text">載入中…（第一次要下載約 74MB）</div>
+    </div>
+    <div id="rotate">請將手機橫放<br>左下搖桿移動 · 右下「斬」攻擊</div>
+    <div id="error"></div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#loading");
+      var barFill = document.querySelector("#bar-fill");
+      var loadText = document.querySelector("#load-text");
+      var errorBox = document.querySelector("#error");
+
+      function showError(msg) {
+        errorBox.style.display = "block";
+        errorBox.textContent += msg + "\n";
+        console.error(msg);
+      }
+      window.addEventListener("error", function (e) { showError(e.message); });
+
+      var buildUrl = "Build";
+      var config = {
+        dataUrl: buildUrl + "/WebGL.data",
+        frameworkUrl: buildUrl + "/WebGL.framework.js",
+        codeUrl: buildUrl + "/WebGL.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "MoonEclipse",
+        productName: "月蝕劇團",
+        productVersion: "1.0",
+        // 手機 GPU 弱，唔好用 Retina 3 倍解像度，直接用 CSS 像素
+        devicePixelRatio: 1,
+        matchWebGLToCanvasSize: true,
+      };
+
+      // 手機瀏覽器預設彈出觸控 UI；桌面想試觸控可以加 ?touch=1
+      // 手機（Android / iPhone / iPad）開淨 URL 都自動補上 touch=1，Unity 嘅 Application.absoluteURL 會讀到
+      (function () {
+        var ua = navigator.userAgent || "";
+        var mobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony/i.test(ua)
+          || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+        if (!mobile) return;
+        try {
+          var url = new URL(window.location.href);
+          if (url.searchParams.get("touch") !== "1") {
+            url.searchParams.set("touch", "1");
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (e) {}
+      })();
+      canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/WebGL.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          barFill.style.width = (100 * progress) + "%";
+          loadText.textContent = "載入中… " + Math.round(100 * progress) + "%";
+        }).then(function (unityInstance) {
+          loading.style.display = "none";
+          window.unityInstance = unityInstance;
+          canvas.focus();
+        }).catch(function (message) {
+          loadText.textContent = "載入失敗";
+          showError(message);
+        });
+      };
+      script.onerror = function () { showError("載入 Unity loader 失敗：" + script.src); };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
