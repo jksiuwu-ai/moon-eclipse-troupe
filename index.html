@@ -55,12 +55,20 @@
         console.error(msg);
       }
       window.addEventListener("error", function (e) { showError(e.message); });
+      // 診斷：WebGL context lost（iOS 記憶體／GPU 壓力時會發生）會顯示喺畫面
+      canvas.addEventListener("webglcontextlost", function (e) {
+        e.preventDefault();
+        showError("WebGL context lost — 記憶體／GPU 壓力，請重新載入頁面");
+      }, false);
+      canvas.addEventListener("webglcontextrestored", function () {
+        showError("WebGL context restored — 請重新載入頁面");
+      }, false);
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/a24ec366e0e8ac42b02c27fae077302d.data.unityweb",
-        frameworkUrl: buildUrl + "/aa9cb7e8e234dad353d1a76904b18650.framework.js.unityweb",
-        codeUrl: buildUrl + "/699f139b6b0d67418b55eb90a45ba174.wasm.unityweb",
+        dataUrl: buildUrl + "/2e58aa4787017dd1272c0b281ae06c69.data.unityweb",
+        frameworkUrl: buildUrl + "/c62e85b4cf096a5ed926bcae1df79038.framework.js.unityweb",
+        codeUrl: buildUrl + "/488414756d45ee2b8ba8065e7eb4d45d.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MoonEclipse",
         productName: "月蝕劇團",
