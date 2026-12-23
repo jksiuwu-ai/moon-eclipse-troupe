@@ -37,7 +37,7 @@
     <div id="loading">
       <h1>月蝕劇團</h1>
       <div id="bar"><div id="bar-fill"></div></div>
-      <div id="load-text">載入中…（第一次要下載約 74MB）</div>
+      <div id="load-text">載入中…（第一次要下載約 45MB）</div>
     </div>
     <div id="rotate">請將手機橫放<br>左下搖桿移動 · 右下「斬」攻擊</div>
     <div id="error"></div>
@@ -57,9 +57,9 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/WebGL.data",
-        frameworkUrl: buildUrl + "/WebGL.framework.js",
-        codeUrl: buildUrl + "/WebGL.wasm",
+        dataUrl: buildUrl + "/a24ec366e0e8ac42b02c27fae077302d.data.unityweb",
+        frameworkUrl: buildUrl + "/aa9cb7e8e234dad353d1a76904b18650.framework.js.unityweb",
+        codeUrl: buildUrl + "/699f139b6b0d67418b55eb90a45ba174.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MoonEclipse",
         productName: "月蝕劇團",
@@ -88,7 +88,7 @@
       document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js";
+      script.src = buildUrl + "/b23dd96997961653e2825455633aac82.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           barFill.style.width = (100 * progress) + "%";
