@@ -7,13 +7,13 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>月蝕劇團 — 月蝕劇團</title>
+    <title>月蝕深淵 — 月蝕劇團</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23b06cff'/%3E%3C/svg%3E">
     <!-- 預載：同 Unity loader 並行下載（hash 檔名，唔怕 cache 舊版） -->
     <link rel="preload" href="Build/b23dd96997961653e2825455633aac82.loader.js" as="script">
-    <link rel="preload" href="Build/e4ffd318503617491ab3bf76bd908ec3.framework.js.unityweb" as="fetch" crossorigin>
-    <link rel="preload" href="Build/66370c57c98f976e767fca5b676c8ca8.wasm.unityweb" as="fetch" crossorigin>
-    <link rel="preload" href="Build/8a1c9282933ee311a07603f5798afa3e.data.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/d429aa6d89f6828a410e51677cf635e2.framework.js.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/494a3592f2ee27bee7b1fa1a17c8f37a.wasm.unityweb" as="fetch" crossorigin>
+    <link rel="preload" href="Build/dc944e37c01fe32b72bf7dc422be5e09.data.unityweb" as="fetch" crossorigin>
     <style>
       html, body { margin: 0; padding: 0; height: 100%; background: #08040f; overflow: hidden; }
       #unity-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
@@ -72,12 +72,12 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/8a1c9282933ee311a07603f5798afa3e.data.unityweb",
-        frameworkUrl: buildUrl + "/e4ffd318503617491ab3bf76bd908ec3.framework.js.unityweb",
-        codeUrl: buildUrl + "/66370c57c98f976e767fca5b676c8ca8.wasm.unityweb",
+        dataUrl: buildUrl + "/dc944e37c01fe32b72bf7dc422be5e09.data.unityweb",
+        frameworkUrl: buildUrl + "/d429aa6d89f6828a410e51677cf635e2.framework.js.unityweb",
+        codeUrl: buildUrl + "/494a3592f2ee27bee7b1fa1a17c8f37a.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MoonEclipse",
-        productName: "月蝕劇團",
+        productName: "月蝕深淵",
         productVersion: "1.0",
         // 手機 GPU 弱，唔好用 Retina 3 倍解像度，直接用 CSS 像素
         devicePixelRatio: 1,
